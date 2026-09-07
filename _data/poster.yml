@@ -11,12 +11,12 @@ active: true # banner on the homepage
 in_nav: true # /poster in the top bar
 
 # --- the meeting -------------------------------------------------------------
-venue: "ICN 2026" # e.g. "FENS Forum 2026"
-venue_url: "https://icn2026vancouver.com/" # e.g. "https://forum.fens.org/"
-city: "Vancouver, BC, Canada" # e.g. "Lisbon"
-number: "PS2.82" # e.g. "P-123"
-session: "Tue 28 Jul, 16:00-18:00" # e.g. "Tue 8 Sep, 14:00-16:00"
-date: "2026-07-28" # ISO, e.g. 2026-09-08 — used for the status line
+venue: "FMI Annual Meeting 2026" # e.g. "FENS Forum 2026"
+venue_url: "https://www.fmi.ch/" # e.g. "https://forum.fens.org/"
+city: "Basel, Switzerland" # e.g. "Lisbon"
+number: "90" # e.g. "P-123"
+session: "Tue 8 Sep, 16:40-17:40" # e.g. "Tue 8 Sep, 14:00-16:00"
+date: "2026-09-08" # ISO, e.g. 2026-09-08 — used for the status line
 
 # --- what this work is -------------------------------------------------------
 # The headline: the largest text on /poster/ (where it is the page's h1) and on
