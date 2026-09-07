@@ -14,7 +14,7 @@ in_nav: true # /poster in the top bar
 venue: "FMI Annual Meeting 2026" # e.g. "FENS Forum 2026"
 venue_url: "https://www.fmi.ch/" # e.g. "https://forum.fens.org/"
 city: "Basel, Switzerland" # e.g. "Lisbon"
-number: "90" # e.g. "P-123"
+number: "Poster 90" # e.g. "P-123"
 session: "Tue 8 Sep, 16:40-17:40" # e.g. "Tue 8 Sep, 14:00-16:00"
 date: "2026-09-08" # ISO, e.g. 2026-09-08 — used for the status line
 

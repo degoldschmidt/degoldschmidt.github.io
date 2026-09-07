@@ -47,6 +47,24 @@
     After finding food, a fly stops walking in straight lines and starts
     circling the spot it left. The trace is coloured by time, and the search
     tightens as the minutes pass.
+
+- title: "Closed-loop VR in complex environments with changing contexts"
+  video: /assets/media/vr-contexts.mp4
+  poster: /assets/media/vr-contexts.jpg
+  width: 960
+  height: 540
+  # DRAFT — Dennis to correct. Written from the footage.
+  alt: >-
+    A four-panel dashboard of the virtual reality: a top-down trajectory over
+    a green-and-blue checkerboard, the fly's-eye view of a dark pillar on a
+    plain whose ground switches between green and blue, a panel naming the
+    current room and which odour it punishes, and camera views of the fly on
+    its ball.
+  text: >-
+    3D rendering of virtual reality with ground color (green/blue) as
+    contextual cues. Each of these two contextual spaces employ different
+    contingency rules, i.e., which odors are punished. We use this setup to
+    ask how contextual changes affect the retrieval of aversive odor memories.
 #
 # - title: "Two-photon imaging"
 #   video: /assets/media/two-photon.mp4

@@ -785,6 +785,11 @@ h3 {
   margin-inline: auto;
   background: #101014;
 }
+/* The VR dashboard clip is 960px wide at 16:9 — four panels whose labels only
+   read at full width — so it takes the whole mount instead of the 480px cap. */
+.poster-media--wide {
+  max-width: none;
+}
 .media > figcaption {
   padding: var(--space-2xs) var(--space-3xs) 0;
   font-size: var(--text-s);

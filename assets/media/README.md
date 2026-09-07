@@ -121,6 +121,30 @@ wants ~670 device px. Re-cropping from the pre-crop original, if it still
 exists at a higher resolution, is the only real fix — upscaling here would just
 add bytes.
 
+**`vr-contexts.mp4`** · 960×540 · 25 fps · 40 s · 2.1 MB · poster
+`vr-contexts.jpg` (45 KB). The four-panel VR dashboard: top-down trajectory,
+fly's-eye view, current room and contingency, ball and fly cameras. The ground
+switches between green and blue twice in the window, which is the point of the
+clip and why it is 40 s rather than 8. Source
+`20260904_172726_215s_40s_small.mp4`, 1920×1080 @ 30 fps (not in the repo —
+see `videos/` in `.gitignore`).
+
+`-crf 30`, not 24: the standard recipe gave 5.7 MB, twice the per-clip budget,
+because the ground texture is high-frequency noise. Measured on this source:
+crf 24 → 5.7 MB, 26 → 4.1, 28 → 3.2, 30 → 2.1, 32 → 1.5 (visibly smeared).
+Dropping to 720 px wide bought less than crf 30 did (720/crf 26 → 2.3 MB).
+
+```sh
+ffmpeg -y -i videos/20260904_172726_215s_40s_small.mp4 \
+  -vf "scale=w=960:h=960:force_original_aspect_ratio=decrease:flags=lanczos,scale=trunc(iw/2)*2:trunc(ih/2)*2,fps=25" \
+  -c:v libx264 -profile:v high -pix_fmt yuv420p -crf 30 -preset slow \
+  -movflags +faststart -an assets/media/vr-contexts.mp4
+
+ffmpeg -y -ss 1.0 -i videos/20260904_172726_215s_40s_small.mp4 -frames:v 1 \
+  -vf "scale=w=960:h=960:force_original_aspect_ratio=decrease" \
+  -q:v 4 assets/media/vr-contexts.jpg
+```
+
 ## Why each flag
 
 | flag | why |

@@ -73,8 +73,9 @@ permalink: /poster/
   usually NOT seen is the apparatus running.
 
   Autoplaying, like the homepage gallery — `muted` is what makes that legal and
-  `playsinline` stops iOS going fullscreen. Unlike the homepage this is the only
-  media on the page, so it costs 573 KB rather than several times that.
+  `playsinline` stops iOS going fullscreen. This was the only media on the page
+  at 573 KB; the VR clip under "What we do" adds 2.1 MB, so the page now costs
+  about what the homepage does.
 
   The contingency diagram this replaced explained danger vs safe zones. That
   explanation now rests entirely on the "What we do" paragraph below, which is
@@ -104,6 +105,36 @@ permalink: /poster/
   <h2>What we do</h2>
   <p>{{ p.approach }}</p>
 </div>
+
+{%- comment -%}
+  The paragraph above describes the two contexts; this is what they look like
+  from inside the VR. Same derivative as the homepage gallery card
+  (assets/media/vr-contexts.mp4, 2.1 MB) and the same caption text as
+  _data/gallery.yml — change both if you change one. 960 px wide at 16:9, a
+  composite of four panels, so it takes the full mount width via the --wide
+  modifier instead of the 480 px cap the rig clip needs.
+{%- endcomment -%}
+<figure class="media">
+  <video
+    class="poster-media poster-media--wide"
+    src="{{ '/assets/media/vr-contexts.mp4' | relative_url }}"
+    poster="{{ '/assets/media/vr-contexts.jpg' | relative_url }}"
+    width="960" height="540"
+    autoplay muted loop playsinline controls
+    aria-label="A four-panel dashboard of the virtual reality: a top-down
+                trajectory over a green-and-blue checkerboard, the fly's-eye
+                view of a dark pillar on a plain whose ground switches between
+                green and blue, a panel naming the current room and which odour
+                it punishes, and camera views of the fly on its ball."
+  ></video>
+  <figcaption>
+    Closed-loop VR in complex environments with changing contexts. 3D rendering
+    of virtual reality with ground color (green/blue) as contextual cues. Each
+    of these two contextual spaces employ different contingency rules, i.e.,
+    which odors are punished. We use this setup to ask how contextual changes
+    affect the retrieval of aversive odor memories.
+  </figcaption>
+</figure>
 
 {%- if p.predictions and p.predictions.size > 0 %}
 <div class="prose">
