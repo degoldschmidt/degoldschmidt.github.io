@@ -17,8 +17,8 @@ github: "degoldschmidt"
 bluesky: "golddenn.bsky.social" # handle without the @
 mastodon: ""        # full URL, e.g. "https://neuromatch.social/@dennis"
 
-cv: ""              # path to a PDF in the repo, e.g. "/assets/goldschmidt-cv.pdf"
-cv_updated: ""      # e.g. "July 2026" — shown next to the link
+cv: "/assets/goldschmidt-cv.pdf" # web copy: home address removed, keep it that way
+cv_updated: "November 2026" # shown next to the link
 
 affiliation: "Felsenberg Lab, Friedrich Miescher Institute for Biomedical Research"
 affiliation_url: "https://www.fmi.ch/research-groups/groupleader.html?group=141"
