@@ -8,26 +8,34 @@
 # (optional; rendered only when filled). Keep claims to what is public: the
 # poster.yml rule (no unpublished results, effect sizes, driver lines) applies.
 #
-# DRAFT 2026-12: written from the site, the papers and the CV. Dennis to check
-# every sentence, and to fill `stack:` (left empty rather than guessed).
+# Fact-checked 2026-12 against the papers (eLife 2019, Front Neurorobot 2014/
+# 2017, IROS 2012, the Curr Biol 2026 preprint), Zenodo/Mendeley records and
+# Dennis's rig notes. Stack items are only what a source states. Do not add
+# "methods paper in preparation" until the PI and co-author agree the wording;
+# do not describe odour delivery or two-photon imaging in the VR as running
+# until they are.
 
 - title: "Closed-loop virtual reality for walking flies"
-  years: "2023&ndash;now"
+  years: "2024&ndash;now"
   problem: >-
     Studying context-dependent memory needs the context under experimental
     control, while the fly behaves freely enough to show what it remembers and
     stays still enough for its brain to be imaged.
   built: >-
-    A tethered fly walks on an air-supported ball; its steps drive a 3D virtual
-    world rendered in closed loop. Two visual contexts (green or blue ground)
-    carry different rules for which odour is punished, with odour delivery and
-    a targeted infrared laser pulse triggered by where the fly is. The rig is
-    designed so the same neurons can be imaged with two-photon microscopy while
-    the fly moves.
+    A tethered fly walks on an air-supported ball; ball tracking drives a 3D
+    virtual world rendered in closed loop, and a targeted infrared laser pulse
+    is triggered by what the fly does in it. Two visual contexts (green or blue
+    ground) are built to carry different rules for which odour is punished, and
+    the rig is designed so the same neurons can later be imaged while the fly
+    walks.
   result: >-
-    A platform for asking how context selects which memory is retrieved.
-    Presented at the FMI Annual Meeting 2026; methods paper in preparation.
-  stack: ""
+    A tethered-walking assay for visual aversive learning, and a platform for
+    asking how context selects which memory is retrieved. Presented at the FMI
+    Annual Meeting 2026.
+  stack: >-
+    FicTrac ball tracking &middot; custom Python/OpenGL 3D renderer &middot;
+    850&nbsp;nm infrared laser &middot; multi-camera acquisition with custom
+    frame-grabbing code
   links:
     - { label: "poster", url: "/poster/" }
 
@@ -37,13 +45,18 @@
     To find the neurons that control feeding, you need to switch them on or off
     while the fly is actually eating, not at an arbitrary time.
   built: >-
-    A system that detects each feeding interaction from capacitive sensors on
-    the food and fires a light pulse within milliseconds, so optogenetic
-    activation or silencing is locked to the behaviour itself.
+    A closed-loop system built on the flyPAD: capacitive sensors detect each
+    contact with the food, and a microcontroller switches on a high-power LED
+    within 50&ndash;120&nbsp;ms, so optogenetic activation or silencing is
+    locked to the fly&rsquo;s own feeding.
   result: >-
-    Published as an open method in eLife (2019, co-first author) and used to
-    dissect the circuit basis of feeding decisions.
-  stack: ""
+    Published in <i>eLife</i> (2019, co-first author), with the hardware
+    designs and software released on GitHub. Activating or silencing taste
+    neurons during feeding made flies eat more or less.
+  stack: >-
+    Bonsai (capacitance sampled at 100&nbsp;Hz) &middot; Arduino Mega with
+    Firmata &middot; 32 MOSFET-driven 10&nbsp;W RGBA LEDs &middot; custom PCBs
+    (Eagle CAD) &middot; MATLAB for offline validation
   links:
     - { label: "eLife 2019", url: "https://doi.org/10.7554/eLife.43924" }
 
@@ -53,14 +66,17 @@
     Local search after a meal unfolds over long recordings and many animals;
     the question needs every trajectory quantified the same way.
   built: >-
-    Video tracking of walking flies and an analysis pipeline that segments
-    trajectories into food visits, excursions and returns, released openly with
-    the paper's code and data.
+    Tracking of freely walking flies around a food spot (Ctrax at Janelia,
+    real-time Bonsai tracking at Champalimaud) and a Python analysis pipeline
+    that segments each trajectory into food visits, loops and longer trips,
+    released openly with the paper.
   result: >-
-    The basis of a <i>Current Biology</i> paper (2026, co-first author) on how
-    recent experience and internal state shape search. Code on Zenodo, data on
-    Mendeley Data.
-  stack: ""
+    The basis of a <i>Current Biology</i> paper (2026, first author) on how
+    recent experience and internal state shape local search. Analysis code on
+    Zenodo (GPL-3.0), trajectory data on Mendeley Data.
+  stack: >-
+    Python (pandas, SciPy) &middot; Bonsai &middot; Ctrax and BIAS &middot;
+    FLIR cameras at 24&ndash;30&nbsp;Hz
   links:
     - { label: "Curr. Biol. 2026", url: "https://doi.org/10.1016/j.cub.2026.02.037" }
     - { label: "code", url: "https://doi.org/10.5281/zenodo.18483674" }
@@ -72,13 +88,19 @@
     Legged robots in unstructured terrain need control that adapts online,
     not a pre-programmed gait for every obstacle.
   built: >-
-    Neural controllers for a physical hexapod robot (AMOS) and simulated
-    agents: reactive climbing, learned obstacle anticipation, and a
-    path-integration model for navigating back to a nest.
+    Neural controllers for the hexapod robot AMOS II, developed in simulation
+    and tested on the physical robot: reactive climbing, then climbing that
+    learns when to start from ultrasonic cues (correlation-based learning).
+    Later, a simulated insect-inspired navigation model combining path
+    integration back to a nest with reward-modulated learning of food
+    locations.
   result: >-
-    Finalist for the IROS 2012 Best Paper and Best Student Paper awards, and
-    first-author papers in <i>Frontiers in Neurorobotics</i> (2014, 2017).
-  stack: ""
+    Finalist for the IROS 2012 Best Paper and Best Student Paper awards; the
+    real robot climbed obstacles up to 75% of its leg length. First-author
+    papers in <i>Frontiers in Neurorobotics</i> (2014, 2017).
+  stack: >-
+    LpzRobots simulator (ODE physics) &middot; AMOS II with ultrasonic,
+    foot-contact and infrared sensors &middot; input-correlation (ICO) learning
   links:
     - { label: "Front. Neurorobot. 2014", url: "https://doi.org/10.3389/fnbot.2014.00003" }
     - { label: "Front. Neurorobot. 2017", url: "https://doi.org/10.3389/fnbot.2017.00020" }
