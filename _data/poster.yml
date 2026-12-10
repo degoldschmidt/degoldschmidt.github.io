@@ -7,8 +7,15 @@
 # The printed QR code points at the SITE ROOT, not at /poster/. `active` puts a
 # banner at the top of the homepage so someone who has just scanned it is not
 # dropped onto a generic bio page. Turn both on for the meeting, off afterwards.
-active: true # banner on the homepage
-in_nav: true # /poster in the top bar
+#
+# Both also expire on their own 3 days after `date` (see
+# _includes/poster-live.html), so forgetting to switch them off no longer
+# leaves a stale banner at the top of the homepage.
+#
+# Off since 2026-12: the FMI Annual Meeting 2026 was 8 Sep. /poster/ itself
+# stays live (it already reads in the past tense) so old QR scans still work.
+active: false # banner on the homepage
+in_nav: false # /poster in the top bar
 
 # --- the meeting -------------------------------------------------------------
 venue: "FMI Annual Meeting 2026" # e.g. "FENS Forum 2026"

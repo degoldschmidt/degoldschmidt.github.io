@@ -4,11 +4,12 @@
   visitor who has just scanned it lands on a generic bio page with no sign that
   the poster they are standing in front of is represented here at all.
 
-  Controlled by `active: true` in _data/poster.yml — one flag, on for the
-  meeting and off afterwards. Renders nothing if the poster has no venue set.
+  Controlled by `active: true` in _data/poster.yml, and switched off
+  automatically 3 days after the poster's `date` (see poster-live.html).
+  Renders nothing if the poster has no venue set.
 {%- endcomment -%}
-{%- assign p = site.data.poster -%}
-{%- if p.active and p.venue != "" %}
+{%- include poster-live.html flag=site.data.poster.active -%}
+{%- if poster_live %}
 <aside class="pbanner">
   {% include poster-where.html class="pbanner__meta" %}
   <p class="pbanner__q">{{ p.question }}</p>

@@ -40,7 +40,8 @@
           /poster leads: for the weeks it is switched on it is the most likely
           destination, since the printed code points at the site root.
         {%- endcomment -%}
-        {%- if site.data.poster.in_nav %}
+        {%- include poster-live.html flag=site.data.poster.in_nav -%}
+        {%- if poster_live %}
         <li>
           <a class="is-poster" href="{{ '/poster/' | relative_url }}"{% if page.url == '/poster/' %} aria-current="page"{% endif %}>/poster</a>
         </li>

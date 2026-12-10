@@ -1,0 +1,22 @@
+{%- comment -%}
+  Sets `poster_live` (true/false) for the banner and the /poster nav item.
+
+  Both still need their manual flag in _data/poster.yml (`active`, `in_nav`),
+  but they also switch themselves off 3 days after `date`, so a banner can no
+  longer outlive its meeting by months (the FMI 2026 one stayed up from
+  8 Sep to December). `site.time` is the BUILD time: the cut-off takes effect
+  on the first rebuild after it, which on Pages means the next push.
+
+  Usage: {% include poster-live.html flag=site.data.poster.active %}
+{%- endcomment -%}
+{%- assign p = site.data.poster -%}
+{%- assign poster_live = false -%}
+{%- if include.flag and p.venue != "" -%}
+  {%- if p.date != "" -%}
+    {%- assign poster_end = p.date | date: "%s" | plus: 259200 -%}
+    {%- assign build_now = site.time | date: "%s" | plus: 0 -%}
+    {%- if build_now <= poster_end %}{% assign poster_live = true %}{% endif -%}
+  {%- else -%}
+    {%- assign poster_live = true -%}
+  {%- endif -%}
+{%- endif -%}

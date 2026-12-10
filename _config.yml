@@ -43,11 +43,17 @@ plugins:
 bp_nav: 48em
 bp_nav_below: 47.99em
 
+# `image` is the link-preview card (Open Graph / Twitter / Bluesky / Slack).
+# jekyll-seo-tag switches the Twitter card to summary_large_image whenever a
+# page has an image, so this one default gives every page a large preview
+# instead of a bare text card. A page can override it in its front matter.
+# Regenerate the card if the portrait or the positioning line changes: it is
+# 1200x630, the size every major platform crops to without cutting text.
 defaults:
   - scope: { path: "", type: pages }
-    values: { layout: default }
+    values: { layout: default, image: /assets/og-card.jpg }
   - scope: { path: "", type: posts }
-    values: { layout: post }
+    values: { layout: post, image: /assets/og-card.jpg }
 
 # WARNING: defining `exclude` REPLACES Jekyll's built-in list, so the
 # Gemfile/vendor entries below must be restated or they get published.
