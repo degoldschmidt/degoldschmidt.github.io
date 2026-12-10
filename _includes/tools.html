@@ -1,0 +1,35 @@
+{%- comment -%}
+  Methods & tools case studies, from _data/tools.yml. A list of articles rather
+  than the image .cards above: these are about systems, and most have no
+  honest picture yet. Problem / built / result is the order a reviewer or a
+  hiring manager reads in.
+{%- endcomment -%}
+{%- if site.data.tools and site.data.tools.size > 0 %}
+<section class="prose tools" id="tools">
+  <h2>Methods &amp; tools</h2>
+  <p>
+    I build the instruments my questions need. These are the systems the
+    experiments above run on, and the ones that came before them.
+  </p>
+  {%- for t in site.data.tools %}
+  <article class="tool">
+    <h3 class="tool__title">{{ t.title }} <span class="tool__years">{{ t.years }}</span></h3>
+    <dl class="tool__body">
+      <dt>Problem</dt><dd>{{ t.problem }}</dd>
+      <dt>Built</dt><dd>{{ t.built }}</dd>
+      <dt>Result</dt><dd>{{ t.result }}</dd>
+      {%- if t.stack and t.stack != "" %}
+      <dt>Stack</dt><dd>{{ t.stack }}</dd>
+      {%- endif %}
+    </dl>
+    {%- if t.links and t.links.size > 0 %}
+    <p class="tool__links">
+      {%- for l in t.links %}
+      <a href="{{ l.url | relative_url }}">{{ l.label }} &rarr;</a>
+      {%- endfor %}
+    </p>
+    {%- endif %}
+  </article>
+  {%- endfor %}
+</section>
+{%- endif %}

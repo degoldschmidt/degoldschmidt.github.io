@@ -9,6 +9,38 @@
 #
 # Last reconciled against Google Scholar and Crossref/OpenAlex, 2026-07-26.
 
+# Shown first on /pubs as "Selected". `doi` must match an entry below; `role`
+# `journal` is the short venue name, `role`
+# is authorship as printed on the paper, `why` is one line on what it showed.
+# Keep it to 4-5.
+selected:
+  - doi: "10.1016/j.cub.2026.02.037"
+    journal: "Current Biology"
+    role: "Co-first author"
+    why: "How recent experience and hunger shape where a fly searches after a meal."
+  - doi: "10.1101/2023.07.19.549514"
+    journal: "bioRxiv"
+    role: "Co-first author"
+    why: "Neurons that turn nutrient state and patch richness into the decision to stay or leave."
+  - doi: "10.1016/j.cub.2025.11.058"
+    journal: "Current Biology"
+    role: "Co-author, Felsenberg Lab"
+    why: "Re-exposure to reward re-evaluates related memories, not only the one being recalled."
+  - doi: "10.1038/s41586-022-04909-5"
+    journal: "Nature"
+    role: "Second author"
+    why: "The neuronal logic by which internal states steer food choice."
+  - doi: "10.7554/eLife.43924"
+    journal: "eLife"
+    role: "Co-first author"
+    why: "optoPAD: closed-loop optogenetics locked to each feeding interaction."
+
+# Papers in preparation: topic and role only, nothing unpublished. EMPTY ON
+# PURPOSE until the wording is cleared with co-authors; the section renders
+# only when this list has entries. Example:
+#   - { topic: "A closed-loop VR method for context-dependent memory", role: "Shared first author" }
+in_prep: []
+
 journals:
   - authors: "Coban B, Harris SN, Guer B, Corrales M, Correia Da Silva AJ, Shevchuk D, Leptien K, <b>Goldschmidt D</b>, Schnaitmann C, Kempf A, Januszewski M, Ceffa N, Clayton M, Henry I, Lee SY, Dulac A, Cardona A, Zlatic M, Felsenberg J"
     year: 2026
@@ -38,7 +70,7 @@ journals:
     title: "A neuronal substrate for translating nutrient state and resource density estimations into foraging decisions"
     venue: "bioRxiv 2023.07.19.549514"
     doi: "10.1101/2023.07.19.549514"
-    note: "*: equal contribution."
+    note: "*: equal contribution. Currently in revision."
 
   - authors: "Münch D, <b>Goldschmidt D</b>, Ribeiro C"
     year: 2022

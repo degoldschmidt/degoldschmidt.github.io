@@ -1156,3 +1156,81 @@ h3 {
 .ask__title {
   margin-top: 0;
 }
+
+/* ---------- methods & tools case studies (/research) ---------- */
+.tools {
+  margin-top: var(--space-2xl);
+}
+.tool {
+  margin: 0 0 var(--space-l);
+  padding: var(--space-s) 0 0;
+  border-top: 1px solid var(--color-rule);
+}
+.tool__title {
+  margin: 0 0 var(--space-2xs);
+}
+.tool__years {
+  font: 400 var(--text-s) var(--font-display);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+/* Label column on wide screens, stacked on phones. */
+.tool__body {
+  display: grid;
+  grid-template-columns: 6rem 1fr;
+  gap: var(--space-2xs) var(--space-s);
+  margin: 0;
+}
+.tool__body dt {
+  font: 600 var(--text-s) / 1.7 var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+}
+.tool__body dd {
+  margin: 0;
+}
+@media (max-width: {{ site.bp_nav_below }}) {
+  .tool__body {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .tool__body dd {
+    margin-bottom: var(--space-2xs);
+  }
+}
+.tool__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+  margin: var(--space-2xs) 0 0;
+  font: 600 var(--text-m) var(--font-display);
+}
+
+/* ---------- publications: selected + collapsed abstracts ---------- */
+.pub-selected {
+  max-width: var(--measure);
+  margin: 0 0 var(--space-xl);
+  padding: 0;
+  list-style: none;
+}
+.pub-selected > li {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs);
+  margin: 0 0 var(--space-s);
+}
+.pub-selected__title {
+  font: 600 var(--text-lead) / 1.3 var(--font-display);
+}
+.pub-selected__meta {
+  font: 600 var(--text-s) var(--font-display);
+  color: var(--color-text-muted);
+}
+.pub-more > summary {
+  cursor: pointer;
+  list-style-position: outside;
+}
+.pub-more > summary > h2 {
+  display: inline;
+}
