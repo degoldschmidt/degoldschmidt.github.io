@@ -56,7 +56,7 @@
   jekyll-feed generates /feed.xml but does not advertise it; without this the
   feed is unreachable from the site.
 {%- endcomment -%}
-{% feed_meta %}
+{% if site.posts.size > 0 %}{% feed_meta %}{% endif %}
 
 {%- comment -%}
   Search opt-out, off by default. Set `noindex: true` in a page's front matter.
@@ -66,3 +66,41 @@
 {%- endif %}
 
 {% seo %}
+
+{%- comment -%}
+  Person schema, homepage only. jekyll-seo-tag emits a WebSite object; this
+  adds who the site is about and ties ORCID, Scholar, GitHub and Bluesky to one
+  identity (`sameAs`), which is what lets search engines merge them into a
+  single entity for his name. Every value comes from _data/contact.yml, so it
+  cannot drift from the visible contact block.
+{%- endcomment -%}
+{%- if page.url == "/" %}
+{%- assign c = site.data.contact -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": {{ site.author | jsonify }},
+  "url": {{ site.url | append: "/" | jsonify }},
+  "image": {{ "/images/me.jpg" | absolute_url | jsonify }},
+  "jobTitle": "Postdoctoral researcher in systems neuroscience",
+  "affiliation": {
+    "@type": "ResearchOrganization",
+    "name": "Friedrich Miescher Institute for Biomedical Research",
+    "url": "https://www.fmi.ch/"
+  },
+  "knowsAbout": ["Drosophila", "learning and memory", "context-dependent memory", "foraging", "closed-loop virtual reality", "two-photon imaging", "optogenetics", "real-time tracking"],
+  "sameAs": [
+    {%- assign same = "" | split: "" -%}
+    {%- if c.orcid != "" %}{% assign u = "https://orcid.org/" | append: c.orcid %}{% assign same = same | push: u %}{% endif -%}
+    {%- if c.scholar != "" %}{% assign u = "https://scholar.google.com/citations?user=" | append: c.scholar %}{% assign same = same | push: u %}{% endif -%}
+    {%- if c.github != "" %}{% assign u = "https://github.com/" | append: c.github %}{% assign same = same | push: u %}{% endif -%}
+    {%- if c.bluesky != "" %}{% assign u = "https://bsky.app/profile/" | append: c.bluesky %}{% assign same = same | push: u %}{% endif -%}
+    {%- if c.mastodon != "" %}{% assign same = same | push: c.mastodon %}{% endif -%}
+    {%- for s in same %}
+    {{ s | jsonify }}{% unless forloop.last %},{% endunless %}
+    {%- endfor %}
+  ]
+}
+</script>
+{%- endif %}

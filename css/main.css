@@ -1085,3 +1085,74 @@ h3 {
   background: var(--purple-hi);
   text-decoration: none;
 }
+
+/* ---------- homepage hero ----------
+   Portrait + name + role on one line, then the positioning sentence, then the
+   buttons. The portrait is the same 460px file as the topbar's, shown larger:
+   on the homepage it is the identity cue, not decoration. */
+.hero__id {
+  display: flex;
+  align-items: center;
+  gap: var(--space-m);
+  margin-bottom: var(--space-m);
+}
+.hero__id h1 {
+  margin: 0;
+}
+.hero__portrait {
+  flex: none;
+  width: clamp(88px, 18vw, 128px);
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.hero__role {
+  margin: var(--space-3xs) 0 0;
+  font: 600 var(--text-m) var(--font-display);
+  color: var(--color-text-muted);
+}
+.hero__lead {
+  margin-bottom: var(--space-m);
+}
+.hero__cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs);
+  margin: 0 0 var(--space-xl);
+  padding: 0;
+  list-style: none;
+}
+/* Same shape as the old banner button: 44px target, display face. Outline by
+   default, filled for the one primary action. */
+.hero__btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--space-s);
+  border: 2px solid var(--color-brand);
+  color: var(--color-brand);
+  font: 600 var(--text-m) var(--font-display);
+  text-decoration: none;
+}
+.hero__btn:hover {
+  background: var(--purple-hi);
+  text-decoration: none;
+}
+.hero__btn--primary {
+  background: var(--color-brand);
+  color: var(--paper);
+}
+.hero__btn--primary:hover {
+  color: var(--color-brand);
+}
+
+/* ---------- the ask (homepage, /about) ---------- */
+.ask {
+  margin: var(--space-xl) 0 0;
+  padding: var(--space-s) 0 0;
+  border-top: 1px solid var(--color-rule);
+}
+.ask__title {
+  margin-top: 0;
+}

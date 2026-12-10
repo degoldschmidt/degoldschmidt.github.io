@@ -1,0 +1,18 @@
+{%- comment -%}
+  The one explicit ask, shared by the homepage and /about so the two never
+  drift apart. Renders nothing without an email address.
+{%- endcomment -%}
+{%- assign c = site.data.contact -%}
+{%- if c.email_user != "" and c.email_domain != "" %}
+<aside class="ask">
+  <h2 class="ask__title">Let&rsquo;s talk</h2>
+  <p>
+    I welcome collaborations on behavioural arenas, closed-loop virtual reality,
+    real-time tracking and embodied models of memory and foraging, and I&rsquo;m
+    happy to share what I have learned building these setups.
+  </p>
+  <p>
+    <a class="hero__btn hero__btn--primary" href="mailto:{{ c.email_user }}&#64;{{ c.email_domain }}">Email me</a>
+  </p>
+</aside>
+{%- endif %}

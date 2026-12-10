@@ -40,7 +40,16 @@
         poster="{{ item.poster | relative_url }}"
         width="{{ item.width }}"
         height="{{ item.height }}"
+        {%- comment -%}
+          Only the first clip autoplays. The others show their poster and load
+          nothing until played: three autoplaying loops cost ~3 MB on a phone
+          before the visitor had scrolled, 2.2 MB of it the VR dashboard alone.
+        {%- endcomment -%}
+        {%- if forloop.first %}
         autoplay
+        {%- else %}
+        preload="none"
+        {%- endif %}
         muted
         loop
         playsinline

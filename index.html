@@ -1,4 +1,8 @@
 ---
+description: >-
+  Dennis Goldschmidt, neuroscientist at FMI Basel: Drosophila learning and
+  memory, foraging, closed-loop VR, two-photon imaging and real-time tracking
+  systems.
 # No `title:` on purpose — jekyll-seo-tag then falls back to site.title, so the
 # homepage is "Dennis Goldschmidt" rather than "de-goldschmidt | Dennis Goldschmidt".
 #
@@ -8,16 +12,60 @@
 
 {% include poster-banner.html %}
 
-<div class="prose">
-  <h1>Dennis Goldschmidt</h1>
+{%- assign c = site.data.contact -%}
+<div class="prose hero">
+  <div class="hero__id">
+    {%- comment -%}
+      alt="" for the same reason as the topbar portrait: the h1 beside it
+      already names him, so a described photo would be read out twice.
+    {%- endcomment -%}
+    <img
+      class="hero__portrait"
+      src="{{ '/images/me.jpg' | relative_url }}"
+      alt=""
+      width="128"
+      height="128"
+    />
+    <div>
+      <h1>Dennis Goldschmidt</h1>
+      <p class="hero__role">
+        Neuroscientist &middot;
+        <a href="{{ c.affiliation_url }}">Felsenberg Lab</a>, FMI Basel
+      </p>
+    </div>
+  </div>
 
-  <p class="lead">
-    I am a postdoctoral fellow in the
-    <a href="{{ site.data.contact.affiliation_url }}">Felsenberg Lab</a> at the
-    Friedrich Miescher Institute for Biomedical Research in Basel, Switzerland.
-    I study how a fly&rsquo;s memories are re-evaluated &mdash; and how what it
-    sees decides which memories get used at all.
+  {%- comment -%}
+    The positioning line. One sentence a search committee, a staff-scientist
+    PI and an engineering hiring manager can all act on: his own question, and
+    the fact that he builds the instruments for it. Keep the lab affiliation
+    visible right above it so this never reads as distancing from the PI.
+  {%- endcomment -%}
+  <p class="lead hero__lead">
+    How does a brain decide which memory to use? I study this in
+    <i>Drosophila</i>, from memories that get re-evaluated to memories that
+    only count in the right place, and I build the closed-loop systems that
+    let us watch it happen.
   </p>
+
+  {%- comment -%}
+    Buttons render only for fields that are filled in _data/contact.yml. The CV
+    button appears as soon as `cv:` points at a PDF.
+  {%- endcomment -%}
+  <ul class="hero__cta">
+    {%- if c.cv != "" %}
+    <li><a class="hero__btn hero__btn--primary" href="{{ c.cv | relative_url }}">CV (PDF)</a></li>
+    {%- endif %}
+    {%- if c.email_user != "" and c.email_domain != "" %}
+    <li><a class="hero__btn{% if c.cv == "" %} hero__btn--primary{% endif %}" href="mailto:{{ c.email_user }}&#64;{{ c.email_domain }}">Email</a></li>
+    {%- endif %}
+    {%- if c.scholar != "" %}
+    <li><a class="hero__btn" href="https://scholar.google.de/citations?user={{ c.scholar }}">Google Scholar</a></li>
+    {%- endif %}
+    {%- if c.github != "" %}
+    <li><a class="hero__btn" href="https://github.com/{{ c.github }}">GitHub</a></li>
+    {%- endif %}
+  </ul>
 
   <p>
     A smell that meant danger yesterday may mean nothing today, and a smell that
@@ -25,6 +73,15 @@
     holds both of those facts at once: the
     <strong>neuronal circuit mechanisms of memory re-evaluation</strong>, and
     specifically <strong>context-dependent memory retrieval</strong>.
+  </p>
+
+  <p>
+    Recent work:
+    <a href="https://doi.org/10.1016/j.cub.2026.02.037">how recent experience and
+    internal state shape a fly&rsquo;s search for food</a>
+    (<i>Current Biology</i>, 2026) and
+    <a href="https://doi.org/10.1016/j.cub.2025.11.058">how re-exposure to reward
+    re-evaluates related memories</a> (<i>Current Biology</i>, 2026).
   </p>
 </div>
 
@@ -50,7 +107,8 @@
 
   <p>
     More on the <a href="{{ '/research.html' | relative_url }}">research</a> and
-    <a href="{{ '/pubs.html' | relative_url }}">publications</a> pages, or
-    <a href="{{ '/about.html' | relative_url }}">get in touch</a>.
+    <a href="{{ '/pubs.html' | relative_url }}">publications</a> pages.
   </p>
+
+  {% include ask.html %}
 </div>

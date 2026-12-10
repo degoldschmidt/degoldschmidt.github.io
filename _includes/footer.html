@@ -13,7 +13,7 @@
     {%- if c.bluesky != "" %}<a href="https://bsky.app/profile/{{ c.bluesky }}">Bluesky</a>{% endif %}
     {%- if c.mastodon != "" %}<a rel="me" href="{{ c.mastodon }}">Mastodon</a>{% endif %}
     {%- if c.cv != "" %}<a href="{{ c.cv | relative_url }}">CV</a>{% endif %}
-    <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+    {%- if site.posts.size > 0 %}<a href="{{ '/feed.xml' | relative_url }}">RSS</a>{% endif %}
   </p>
   <p class="footer__meta">
     {{ c.location }} &middot; built with Jekyll, no third-party JavaScript &middot;
