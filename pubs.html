@@ -17,8 +17,44 @@ description: >-
   </p>
 </div>
 
+{%- comment -%}
+  Selected: a few papers with authorship and one line on the finding, so a
+  reviewer sees the shape of the work before the full list. Entries are looked
+  up by DOI in `journals`, so citations are never written twice.
+{%- endcomment -%}
+{%- if site.data.pubs.selected.size > 0 %}
+<h2>Selected</h2>
+<ul class="pub-selected">
+  {%- for s in site.data.pubs.selected %}
+  {%- assign p = site.data.pubs.journals | where: "doi", s.doi | first %}
+  {%- if p %}
+  <li>
+    <a class="pub-selected__title" href="https://doi.org/{{ p.doi }}">{{ p.title }}</a>
+    <span class="pub-selected__meta"><i>{{ s.journal }}</i> {{ p.year }} &middot; {{ s.role }}</span>
+    <span class="pub-selected__why">{{ s.why }}</span>
+  </li>
+  {%- endif %}
+  {%- endfor %}
+</ul>
+{%- endif %}
+
+{%- if site.data.pubs.in_prep.size > 0 %}
+<h2>In preparation</h2>
+<ul class="pub-selected">
+  {%- for s in site.data.pubs.in_prep %}
+  <li><span class="pub-selected__title">{{ s.topic }}</span> <span class="pub-selected__meta">{{ s.role }}</span></li>
+  {%- endfor %}
+</ul>
+{%- endif %}
+
 <h2>Journals &amp; pre-prints</h2>
 {% include publist.html list=site.data.pubs.journals %}
 
-<h2>Conference papers &amp; abstracts</h2>
-{% include publist.html list=site.data.pubs.conference %}
+{%- comment -%}
+  Collapsed: 2012-2016 robotics proceedings and abstracts are real work but
+  should not weigh the same as the journal papers on first read.
+{%- endcomment -%}
+<details class="pub-more">
+  <summary><h2>Conference papers &amp; abstracts ({{ site.data.pubs.conference | size }})</h2></summary>
+  {% include publist.html list=site.data.pubs.conference %}
+</details>

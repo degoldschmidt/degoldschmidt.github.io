@@ -19,6 +19,9 @@ groups:
     blurb: >-
       PhD work on the circuits and behaviour of foraging flies, and earlier work
       on insect-inspired navigation in walking robots.
+  # NOTE 2026-12: the "Methods & tools" section on /research now comes from
+  # _data/tools.yml. If the held-back cards below get images, retitle this
+  # group (e.g. "Analysis & visualisation") so the page has one such heading.
   - id: tools
     label: "Methods &amp; tools"
     blurb: >-
@@ -92,29 +95,8 @@ items:
       and on how rich the patch is. This work traces the neurons that carry
       those two estimates and turn them into a decision to stay or move on.
 
-  # Replaces two earlier cards. It cited the same DOI as a "Closed-loop video
-  # tracking of walking flies" card, so that one went; it then took the slot of
-  # "Genetic manipulation of descending neurons", which was dropped. Both their
-  # images — phd/tracking2.jpg and phd/dn.jpg — are now unused.
-  #
-  # In `before` rather than `tools`, which leaves the "Methods & tools" group
-  # with no items; research.html guards on size, so that heading and blurb stop
-  # rendering rather than appearing empty.
-  - title: "optoPAD"
-    group: before
-    image: /images/portfolios/phd/optopad.jpg
-    alt: >-
-      Duotone illustration: a hand shines a torch across a table of foods
-      &mdash; oatmeal, chocolate, tofu, greens and a doughnut &mdash; picking
-      some out of the dark and leaving others in shadow.
-    credit: "Illustration: Diogo Matias, Champalimaud Centre for the Unknown"
-    link: "https://doi.org/10.7554/eLife.43924"
-    link_label: "eLife 2019"
-    text: >-
-      A closed-loop system that detects the moment a fly starts to feed and
-      fires a light pulse within milliseconds, so neurons can be activated while
-      the animal eats rather than at some arbitrary time. It turns optogenetics
-      from something done to a fly into something done during a behaviour.
+  # optoPAD moved to _data/tools.yml (2026-12) as a methods case study; its
+  # card and illustration (phd/optopad.jpg) are no longer used here.
 
   - title: "Adaptive vector navigation in embodied agents"
     group: before
