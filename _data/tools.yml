@@ -10,7 +10,9 @@
 #
 # Fact-checked 2026-12 against the papers (eLife 2019, Front Neurorobot 2014/
 # 2017, IROS 2012, the Curr Biol 2026 preprint), Zenodo/Mendeley records and
-# Dennis's rig notes. Stack items are only what a source states. Do not add
+# Dennis's rig notes. Stack items are only what a source states (C++ for the
+# robot controllers and the 144 Hz render rate confirmed by Dennis 2026-12-10;
+# 144 Hz is the current monitor's refresh, update it if the display changes). Do not add
 # "methods paper in preparation" until the PI and co-author agree the wording;
 # do not describe odour delivery or two-photon imaging in the VR as running
 # until they are.
@@ -33,7 +35,8 @@
     asking how context selects which memory is retrieved. Presented at the FMI
     Annual Meeting 2026.
   stack: >-
-    FicTrac ball tracking &middot; custom Python/OpenGL 3D renderer &middot;
+    FicTrac ball tracking &middot; custom Python/OpenGL 3D renderer at
+    144&nbsp;Hz &middot;
     850&nbsp;nm infrared laser &middot; multi-camera acquisition with custom
     frame-grabbing code
   links:
@@ -99,7 +102,8 @@
     real robot climbed obstacles up to 75% of its leg length. First-author
     papers in <i>Frontiers in Neurorobotics</i> (2014, 2017).
   stack: >-
-    LpzRobots simulator (ODE physics) &middot; AMOS II with ultrasonic,
+    C++ controllers &middot; LpzRobots simulator (ODE physics) &middot;
+    AMOS II with ultrasonic,
     foot-contact and infrared sensors &middot; input-correlation (ICO) learning
   links:
     - { label: "Front. Neurorobot. 2014", url: "https://doi.org/10.3389/fnbot.2014.00003" }
