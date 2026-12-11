@@ -39,10 +39,17 @@ layout: null
      and measures 5.98 / 5.00. */
   --link: #2a6496;
   --rule: rgb(110 55 122 / 0.2);
+  /* Visual refresh 2026-12 ("lab notebook"): near-black ink for running text,
+     a deeper plum for headings, purple kept for identity only (bar, buttons).
+     Measured on the new --bg-base #f7f6f3: ink 15.8:1, plum 9.9:1,
+     muted 6.6:1, link 5.8:1. On the faint mesh tint #f2e6ee: 14.1 / 5.9 / 5.2. */
+  --ink: #1d1b22;
+  --plum-deep: #5b2a66;
+  --ink-muted: #5d5566;
 
   /* semantic aliases — use these, not the primitives above */
-  --color-text: var(--purple); /* body copy */
-  --color-heading: var(--purple); /* h1-h3, card titles */
+  --color-text: var(--ink); /* body copy */
+  --color-heading: var(--plum-deep); /* h1-h3, card titles */
   --color-brand: var(--purple); /* identity: bar, banner, button fills+borders */
   --color-rule: var(--rule); /* hairlines and card borders */
   --color-poster: #f7bae5; /* /poster in the bar — 5.26:1 on the brand purple */
@@ -66,13 +73,13 @@ layout: null
      Every value in use failed somewhere. #7a4386 is about as light as a muted
      purple can go and still clear 4.5:1 on the mesh, so de-emphasis beyond this
      has to come from size and weight, not colour. */
-  --color-text-muted: #7a4386;
+  --color-text-muted: var(--ink-muted); /* was #7a4386; see visual refresh note */
   /* Same idea on the brand panel: paper, stepped back, 6.23:1 on --purple. */
   --color-on-brand-muted: #e9d8ee;
 
   /* Background mesh, sampled from the old images/bgmesh.png it replaces.
      Channels are bare numbers so alpha can vary per layer: rgb(var(--x) / .5) */
-  --bg-base: #fafafa;
+  --bg-base: #f7f6f3; /* warm paper, was #fafafa */
   --bg-pink: 255 169 223; /* #ffa9df — the blob's saturated core */
   --bg-rose: 253 189 230; /* #fdbde6 */
   --bg-blush: 251 230 244; /* #fbe6f4 */
@@ -144,10 +151,15 @@ layout: null
                     empty margin.
 
      Tune line length here and nowhere else. */
-  --measure: 68rem;
+  /* 44rem since the 2026-12 refresh: ~80 characters, inside the comfortable
+     range. 68rem (~130 characters) read as a wall on a desktop monitor. */
+  --measure: 44rem;
   --measure-wide: 90rem;
   --font-body: "Lato", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-display: "Fira Sans", var(--font-body);
+  /* System monospace only: no extra font download. Used as a quiet "lab
+     notebook" motif for the /path nav labels, contact keys and tool labels. */
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
   --ease: cubic-bezier(0.645, 0.045, 0.355, 1);
 }
 
@@ -194,29 +206,19 @@ body::before {
   inset: 0;
   z-index: -1;
   pointer-events: none;
+  /* 2026-12 refresh: the four-blob pink mesh is reduced to two faint washes,
+     one behind the header and one in the far corner, so the page reads as
+     paper rather than a gradient. The reading column stays clean. */
   background:
-    /* Saturated core sits low-left, below the reading column. The upper-middle
-       band — roughly x 15-75%, y 10-60%, where the text lives — is deliberately
-       left near-white so body copy keeps its contrast. */
     radial-gradient(
-      58vw 46vh at 10% 82%,
-      rgb(var(--bg-pink) / 0.55),
-      rgb(var(--bg-pink) / 0) 70%
+      48vw 30vh at 4% 0%,
+      rgb(var(--bg-blush) / 0.55),
+      rgb(var(--bg-blush) / 0) 75%
     ),
     radial-gradient(
-      54vw 44vh at 92% 90%,
-      rgb(var(--bg-rose) / 0.45),
-      rgb(var(--bg-rose) / 0) 72%
-    ),
-    radial-gradient(
-      56vw 48vh at 88% 8%,
-      rgb(var(--bg-blush) / 0.8),
-      rgb(var(--bg-blush) / 0) 74%
-    ),
-    radial-gradient(
-      40vw 34vh at 2% 6%,
-      rgb(var(--bg-blush) / 0.7),
-      rgb(var(--bg-blush) / 0) 76%
+      50vw 40vh at 100% 100%,
+      rgb(var(--bg-pink) / 0.15),
+      rgb(var(--bg-pink) / 0) 72%
     );
 }
 
@@ -225,17 +227,11 @@ body::before {
    the core off to the left where it sits behind the margin, not the text. */
 @media (max-width: {{ site.bp_nav_below }}) {
   body::before {
-    background:
-      radial-gradient(
-        70vmax 48vmax at 16% 30%,
-        rgb(var(--bg-pink) / 0.5),
-        rgb(var(--bg-pink) / 0) 68%
-      ),
-      radial-gradient(
-        62vmax 44vmax at 96% 72%,
-        rgb(var(--bg-blush) / 0.7),
-        rgb(var(--bg-blush) / 0) 72%
-      );
+    background: radial-gradient(
+      80vmax 30vmax at 0% 0%,
+      rgb(var(--bg-blush) / 0.5),
+      rgb(var(--bg-blush) / 0) 72%
+    );
   }
 }
 h1,
@@ -333,7 +329,7 @@ a:hover {
   display: block;
   padding: var(--space-xs) var(--space-2xs);
   color: var(--paper);
-  font: var(--text-m) / 1.4 var(--font-display);
+  font: var(--text-s) / 1.6 var(--font-mono);
 }
 .topbar__nav a:hover,
 .topbar__nav a:focus-visible {
@@ -426,19 +422,20 @@ a:hover {
    value would ignore. */
 h1 {
   margin: 0 0 var(--space-2xs);
-  font: var(--text-h1) / 1.15 var(--font-body);
+  font: 600 var(--text-h1) / 1.15 var(--font-display);
+  letter-spacing: -0.01em;
   color: var(--color-heading);
 }
 h2 {
   margin: var(--space-l) 0 var(--space-2xs);
-  font: var(--text-h2) / 1.25 var(--font-body);
+  font: 600 var(--text-h2) / 1.25 var(--font-display);
   color: var(--color-heading);
 }
 /* h3 renders nowhere today, but it was styled at 2rem — LARGER than h2 — so if
    it were ever used the outline would read backwards. Sized below h2. */
 h3 {
   margin: var(--space-m) 0 var(--space-2xs);
-  font: var(--text-h3) / 1.3 var(--font-body);
+  font: 600 var(--text-h3) / 1.3 var(--font-display);
   color: var(--color-heading);
 }
 /* Body copy is <p> now. `.lead` is the one-paragraph intro under a title. */
@@ -741,8 +738,9 @@ h3 {
 .post-hero {
   margin: var(--space-s) 0;
 }
+/* #b3261e: 6.1:1 on the page (--accent measured 3.7:1 and failed AA). */
 .tag {
-  color: var(--accent);
+  color: #b3261e;
   font: 600 var(--text-xs) var(--font-display);
 }
 .post-date {
@@ -750,7 +748,7 @@ h3 {
   padding: var(--space-3xs) var(--space-2xs);
   border-radius: 10px;
   background: var(--amber);
-  color: var(--accent);
+  color: #7a1f17; /* 6.9:1 on amber; --accent was 2.6:1 */
   font: 600 var(--text-xs) var(--font-display);
 }
 
@@ -1233,4 +1231,44 @@ h3 {
 }
 .pub-more > summary > h2 {
   display: inline;
+}
+
+
+/* ---------- 2026-12 refresh: notebook motif + accessibility ---------- */
+.contact__k,
+.tool__body dt {
+  font-family: var(--font-mono);
+  letter-spacing: 0;
+  text-transform: none;
+}
+/* Skip link: hidden until focused, then the first thing on the page. */
+.skip-link {
+  position: absolute;
+  left: var(--space-s);
+  top: -100px;
+  z-index: 10;
+  padding: var(--space-2xs) var(--space-s);
+  background: var(--paper);
+  color: var(--color-brand);
+  font: 600 var(--text-m) var(--font-display);
+}
+.skip-link:focus {
+  top: var(--space-2xs);
+}
+/* The footer now sits outside <main> (so it is a real contentinfo landmark).
+   Same grid as .content so it keeps the page's left edge. */
+.content--foot {
+  padding-block: 0 var(--gutter);
+}
+/* Monospace labels are wider than Fira Sans: on phones, tighten them so the
+   four /paths still fit one row at 360-390px (the bar was designed not to
+   wrap to a third row; see _data/nav.yml). */
+@media (max-width: {{ site.bp_nav_below }}) {
+  .topbar__nav a {
+    padding-inline: var(--space-3xs);
+    font-size: var(--text-xs);
+    min-height: 44px; /* keep the touch target with the smaller label */
+    display: flex;
+    align-items: center;
+  }
 }

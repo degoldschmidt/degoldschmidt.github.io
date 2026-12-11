@@ -13,13 +13,20 @@
       over: every page carries its own <h1>, and the current nav item is marked
       with aria-current. `crumb:` front matter has been dropped with it.
     {%- endcomment -%}
+    <a class="skip-link" href="#main">Skip to content</a>
     {% include topbar.html %}
 
     <main class="content" id="main">
       {{ content }}
-
-      {% include footer.html %}
     </main>
+
+    {%- comment -%}
+      Outside <main> so it is a contentinfo landmark for screen readers; the
+      wrapper reuses the content grid so the footer keeps the page's left edge.
+    {%- endcomment -%}
+    <div class="content content--foot">
+      {% include footer.html %}
+    </div>
 
     {%- comment -%}
       Only pages that embed the simulation load it. Set `script_mbsim: true` in
